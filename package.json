@@ -1,7 +1,7 @@
 {
-	"name": "obsidian-sample-plugin",
+	"name": "obsidian-nested-headers",
 	"version": "1.0.0",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
+	"description": "This is a plugin for Obsidian (https://obsidian.md) which makes headers nested in reading view for CSS styling",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {
