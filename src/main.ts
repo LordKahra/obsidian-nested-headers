@@ -62,7 +62,7 @@ export default class HeaderNestPlugin extends Plugin {
 
 		this.queuedPreviews.add(preview);
 
-		requestAnimationFrame(() => {
+		window.requestAnimationFrame(() => {
 			this.queuedPreviews.delete(preview);
 
 			if (
@@ -92,7 +92,7 @@ export default class HeaderNestPlugin extends Plugin {
 		this.restoreOriginalStructure(sizer);
 
 		const blocks = Array.from(sizer.children).filter(
-			(child): child is HTMLElement => child instanceof HTMLElement
+			(child): child is HTMLElement => child.instanceOf(HTMLElement)
 		);
 
 		const stack: OpenSection[] = [];
@@ -128,15 +128,16 @@ export default class HeaderNestPlugin extends Plugin {
 			 * H5 -> H5: first H5 closes; second is its sibling.
 			 * H5 -> H3: H5 and previous H3 close; new H3 is a sibling.
 			 */
+			let currentSection = stack.at(-1);
+
 			while (
-				stack.length > 0 &&
-				stack[stack.length - 1].level >= level
-				) {
+				currentSection && currentSection.level >= level) {
 				stack.pop();
+				currentSection = stack.at(-1);
 			}
 
-			const section = document.createElement("section");
-			const body = document.createElement("div");
+			const section = createEl("section");
+			const body = createDiv();
 
 			const headingText = this.getHeadingText(block, level);
 
@@ -227,7 +228,7 @@ export default class HeaderNestPlugin extends Plugin {
 		const restoredChildren: HTMLElement[] = [];
 
 		for (const child of Array.from(sizer.children)) {
-			if (!(child instanceof HTMLElement)) {
+			if (!(child.instanceOf(HTMLElement))) {
 				continue;
 			}
 
